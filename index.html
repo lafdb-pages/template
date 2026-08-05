@@ -6,15 +6,16 @@
 <title>Your site is live</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0B0E14;
+    --bg: #0A0D16;
     --panel: #131826;
-    --panel-line: #1F2636;
-    --text: #E7EAF0;
-    --muted: #7C8497;
+    --panel-line: #232B40;
+    --text: #EDEFF4;
+    --muted: #838CA3;
     --amber: #F2B33D;
+    --pink: #FF6E8C;
     --green: #4FD1A5;
     --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
     --sans: 'Inter', system-ui, -apple-system, sans-serif;
@@ -22,19 +23,44 @@
 
   * { box-sizing: border-box; }
 
+  html, body { height: 100%; }
+
   body {
     margin: 0;
     background: var(--bg);
+    background-image:
+      radial-gradient(ellipse 900px 500px at 15% 0%, rgba(242,179,61,0.16), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 20%, rgba(255,110,140,0.14), transparent 60%);
     color: var(--text);
     font-family: var(--sans);
-    line-height: 1.5;
+    line-height: 1.45;
     -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  .schematic {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.16;
   }
 
   .wrap {
-    max-width: 680px;
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 72px 24px 48px;
+    padding: 40px 28px;
+  }
+
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
   }
 
   .eyebrow {
@@ -42,103 +68,156 @@
     font-size: 12px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--amber);
-    margin: 0 0 20px;
+    background: linear-gradient(90deg, var(--amber), var(--pink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin: 0;
   }
 
-  h1 {
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    color: var(--green);
+    border: 1px solid rgba(79,209,165,0.35);
+    background: rgba(79,209,165,0.08);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 0 rgba(79,209,165,0.6);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(79,209,165,0.55); }
+    70%  { box-shadow: 0 0 0 7px rgba(79,209,165,0); }
+    100% { box-shadow: 0 0 0 0 rgba(79,209,165,0); }
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .hero h1 {
     font-family: var(--sans);
-    font-weight: 700;
-    font-size: clamp(32px, 6vw, 46px);
-    line-height: 1.15;
-    margin: 0 0 14px;
+    font-weight: 800;
+    font-size: clamp(30px, 3.6vw, 44px);
+    line-height: 1.08;
+    margin: 0 0 12px;
     letter-spacing: -0.02em;
+    background: linear-gradient(100deg, #FFFFFF 30%, var(--amber) 75%, var(--pink) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
-  .sub {
+  .hero .sub {
     color: var(--muted);
-    font-size: 17px;
-    margin: 0 0 40px;
-    max-width: 48ch;
+    font-size: 15.5px;
+    margin: 0 0 22px;
+    max-width: 44ch;
   }
 
   .milestones {
     background: var(--panel);
     border: 1px solid var(--panel-line);
-    border-radius: 10px;
-    padding: 22px 24px;
-    margin-bottom: 56px;
+    border-radius: 12px;
+    padding: 16px 20px;
+    box-shadow: 0 0 0 1px rgba(242,179,61,0.05), 0 8px 30px -12px rgba(242,179,61,0.15);
   }
 
   .milestone {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 6px 0;
-    font-size: 15px;
+    gap: 11px;
+    padding: 5px 0;
+    font-size: 14px;
     opacity: 0;
     animation: reveal 0.4s ease forwards;
   }
 
   .milestone:nth-child(1) { animation-delay: 0.1s; }
-  .milestone:nth-child(2) { animation-delay: 0.5s; }
-  .milestone:nth-child(3) { animation-delay: 0.9s; }
+  .milestone:nth-child(2) { animation-delay: 0.4s; }
+  .milestone:nth-child(3) { animation-delay: 0.7s; }
 
   .milestone .check {
     color: var(--green);
     font-family: var(--mono);
-    font-size: 15px;
+    font-size: 14px;
     flex-shrink: 0;
   }
 
   @keyframes reveal {
-    from { opacity: 0; transform: translateY(3px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateX(-4px); }
+    to { opacity: 1; transform: translateX(0); }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .milestone { animation: none; opacity: 1; }
+    .dot { animation: none; }
   }
 
-  section {
-    margin-bottom: 44px;
-  }
-
-  h2 {
-    font-family: var(--mono);
-    font-size: 13px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 0 0 16px;
-    font-weight: 500;
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
   }
 
   .card {
     background: var(--panel);
     border: 1px solid var(--panel-line);
-    border-radius: 10px;
-    padding: 24px;
+    border-radius: 12px;
+    padding: 20px 22px;
+    flex: 1;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .card:hover {
+    border-color: rgba(242,179,61,0.4);
+    transform: translateY(-1px);
+  }
+
+  .card h2 {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin: 0 0 12px;
+    font-weight: 600;
   }
 
   .card p {
-    margin: 0 0 16px;
+    margin: 0 0 14px;
     color: var(--text);
-    font-size: 15px;
+    font-size: 13.8px;
   }
 
-  .card p:last-child { margin-bottom: 0; }
+  .card p:last-of-type { margin-bottom: 0; }
 
   .stub-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: var(--amber);
-    color: #1A1300;
+    background: linear-gradient(90deg, var(--amber), var(--pink));
+    color: #150C00;
     font-family: var(--sans);
-    font-weight: 600;
-    font-size: 14px;
-    padding: 10px 18px;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 9px 16px;
     border-radius: 7px;
     text-decoration: none;
     cursor: not-allowed;
@@ -147,9 +226,9 @@
 
   .stub-note {
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 11px;
     color: var(--muted);
-    margin-top: 10px;
+    margin-top: 8px;
   }
 
   ul.hints {
@@ -160,10 +239,10 @@
 
   ul.hints li {
     position: relative;
-    padding-left: 22px;
-    margin-bottom: 14px;
+    padding-left: 18px;
+    margin-bottom: 10px;
     color: var(--text);
-    font-size: 15px;
+    font-size: 13.8px;
   }
 
   ul.hints li:last-child { margin-bottom: 0; }
@@ -172,57 +251,114 @@
     content: '›';
     position: absolute;
     left: 0;
-    color: var(--amber);
+    color: var(--pink);
     font-family: var(--mono);
   }
 
   footer {
     color: var(--muted);
     font-family: var(--mono);
-    font-size: 12px;
-    margin-top: 32px;
+    font-size: 11.5px;
+    margin-top: 22px;
     border-top: 1px solid var(--panel-line);
-    padding-top: 20px;
+    padding-top: 16px;
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 8px;
   }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+    .wrap { padding: 32px 20px; }
+  }
 </style>
 </head>
 <body>
+  <svg class="schematic" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F2B33D"/>
+        <stop offset="100%" stop-color="#FF6E8C"/>
+      </linearGradient>
+      <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+        <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#2A3350" stroke-width="1"/>
+      </pattern>
+    </defs>
+
+    <rect width="1440" height="900" fill="url(#grid)" opacity="0.5"/>
+
+    <!-- pipeline: prompt -> agent -> repo -> build -> deploy -> live -->
+    <g stroke="url(#lineGrad)" stroke-width="1.5" opacity="0.6">
+      <path d="M 120 180 C 260 180, 260 320, 400 320" stroke-dasharray="4 6"/>
+      <path d="M 400 320 C 540 320, 540 160, 680 160"/>
+      <path d="M 680 160 C 820 160, 820 380, 960 380" stroke-dasharray="4 6"/>
+      <path d="M 960 380 C 1080 380, 1080 220, 1220 220"/>
+      <path d="M 1220 220 C 1300 220, 1300 300, 1360 300"/>
+    </g>
+
+    <g fill="#0A0D16" stroke="url(#lineGrad)" stroke-width="1.5">
+      <circle cx="120" cy="180" r="7"/>
+      <circle cx="400" cy="320" r="7"/>
+      <circle cx="680" cy="160" r="7"/>
+      <circle cx="960" cy="380" r="7"/>
+      <circle cx="1220" cy="220" r="7"/>
+      <circle cx="1360" cy="300" r="9" fill="#4FD1A5" stroke="#4FD1A5"/>
+    </g>
+
+    <!-- secondary faint branch, lower half -->
+    <g stroke="#4FD1A5" stroke-width="1.2" opacity="0.35">
+      <path d="M 200 700 C 340 700, 340 560, 480 560" stroke-dasharray="3 7"/>
+      <path d="M 480 560 C 600 560, 600 680, 740 680"/>
+      <path d="M 740 680 C 860 680, 860 540, 1000 540" stroke-dasharray="3 7"/>
+    </g>
+    <g fill="#0A0D16" stroke="#4FD1A5" stroke-width="1.2" opacity="0.5">
+      <circle cx="200" cy="700" r="5"/>
+      <circle cx="480" cy="560" r="5"/>
+      <circle cx="740" cy="680" r="5"/>
+      <circle cx="1000" cy="540" r="5"/>
+    </g>
+  </svg>
+
   <div class="wrap">
 
-    <p class="eyebrow">All set</p>
-    <h1>Your website is up.</h1>
-    <p class="sub">It's live right now, and it'll update on its own every time you or your assistant make a change — no extra steps needed.</p>
-
-    <div class="milestones" role="status" aria-label="Setup completed">
-      <div class="milestone"><span class="check">✓</span><span>Your website was created</span></div>
-      <div class="milestone"><span class="check">✓</span><span>It's set up to update itself automatically</span></div>
-      <div class="milestone"><span class="check">✓</span><span>It's live for anyone to visit</span></div>
+    <div class="top">
+      <p class="eyebrow">All set</p>
+      <span class="live-badge"><span class="dot"></span>live</span>
     </div>
 
-    <section>
-      <h2>For your assistant</h2>
-      <div class="card">
-        <p>To make changes to this site, your assistant needs a one-time connection key. Once it has one, any change it makes goes live on its own within about a minute — nothing else to click or approve.</p>
-        <a class="stub-btn" href="#" aria-disabled="true" tabindex="-1">Get connection key</a>
-        <p class="stub-note">// not set up yet</p>
-      </div>
-    </section>
+    <div class="grid">
 
-    <section>
-      <h2>For you</h2>
-      <div class="card">
-        <ul class="hints">
-          <li>Just tell your assistant what you'd like your site to look like or say — it'll make the change for you.</li>
-          <li>Changes appear on the live site within about a minute, automatically.</li>
-          <li>You don't need any technical accounts or logins to use this — your assistant takes care of that part.</li>
-          <li>If something doesn't look right, just describe what's off — your assistant can see what it changed and fix it.</li>
-        </ul>
+      <div class="hero">
+        <h1>Your website is up.</h1>
+        <p class="sub">It's live right now, and it'll update on its own every time you or your assistant make a change — no extra steps needed.</p>
+
+        <div class="milestones" role="status" aria-label="Setup completed">
+          <div class="milestone"><span class="check">✓</span><span>Your website was created</span></div>
+          <div class="milestone"><span class="check">✓</span><span>It's set up to update itself automatically</span></div>
+          <div class="milestone"><span class="check">✓</span><span>It's live for anyone to visit</span></div>
+        </div>
       </div>
-    </section>
+
+      <div class="side">
+        <div class="card">
+          <h2>For your assistant</h2>
+          <p>To make changes here, your assistant needs a one-time connection key. Once it has one, changes go live on their own in about a minute.</p>
+          <a class="stub-btn" href="#" aria-disabled="true" tabindex="-1">Get connection key</a>
+          <p class="stub-note">// not set up yet</p>
+        </div>
+
+        <div class="card">
+          <h2>For you</h2>
+          <ul class="hints">
+            <li>Tell your assistant what you'd like your site to look like or say.</li>
+            <li>Changes appear automatically, no clicking or approving needed.</li>
+            <li>No technical accounts or logins required on your end.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
 
     <footer>
       <span>Last updated: <span id="build-time">__BUILD_TIME__</span></span>
