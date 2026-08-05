@@ -45,7 +45,19 @@
     height: 100%;
     z-index: 0;
     pointer-events: none;
-    opacity: 0.16;
+    opacity: 0.5;
+  }
+
+  .rocket-bg {
+    position: fixed;
+    top: -8%;
+    right: -6%;
+    width: 62%;
+    max-width: 780px;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.22;
+    transform: rotate(-4deg);
   }
 
   .wrap {
@@ -271,54 +283,21 @@
   @media (max-width: 860px) {
     .grid { grid-template-columns: 1fr; }
     .wrap { padding: 32px 20px; }
+    .rocket-bg { width: 90%; opacity: 0.14; top: -4%; right: -20%; }
   }
 </style>
 </head>
 <body>
   <svg class="schematic" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
-      <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#F2B33D"/>
-        <stop offset="100%" stop-color="#FF6E8C"/>
-      </linearGradient>
       <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
-        <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#2A3350" stroke-width="1"/>
+        <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#1B2236" stroke-width="1"/>
       </pattern>
     </defs>
-
-    <rect width="1440" height="900" fill="url(#grid)" opacity="0.5"/>
-
-    <!-- pipeline: prompt -> agent -> repo -> build -> deploy -> live -->
-    <g stroke="url(#lineGrad)" stroke-width="1.5" opacity="0.6">
-      <path d="M 120 180 C 260 180, 260 320, 400 320" stroke-dasharray="4 6"/>
-      <path d="M 400 320 C 540 320, 540 160, 680 160"/>
-      <path d="M 680 160 C 820 160, 820 380, 960 380" stroke-dasharray="4 6"/>
-      <path d="M 960 380 C 1080 380, 1080 220, 1220 220"/>
-      <path d="M 1220 220 C 1300 220, 1300 300, 1360 300"/>
-    </g>
-
-    <g fill="#0A0D16" stroke="url(#lineGrad)" stroke-width="1.5">
-      <circle cx="120" cy="180" r="7"/>
-      <circle cx="400" cy="320" r="7"/>
-      <circle cx="680" cy="160" r="7"/>
-      <circle cx="960" cy="380" r="7"/>
-      <circle cx="1220" cy="220" r="7"/>
-      <circle cx="1360" cy="300" r="9" fill="#4FD1A5" stroke="#4FD1A5"/>
-    </g>
-
-    <!-- secondary faint branch, lower half -->
-    <g stroke="#4FD1A5" stroke-width="1.2" opacity="0.35">
-      <path d="M 200 700 C 340 700, 340 560, 480 560" stroke-dasharray="3 7"/>
-      <path d="M 480 560 C 600 560, 600 680, 740 680"/>
-      <path d="M 740 680 C 860 680, 860 540, 1000 540" stroke-dasharray="3 7"/>
-    </g>
-    <g fill="#0A0D16" stroke="#4FD1A5" stroke-width="1.2" opacity="0.5">
-      <circle cx="200" cy="700" r="5"/>
-      <circle cx="480" cy="560" r="5"/>
-      <circle cx="740" cy="680" r="5"/>
-      <circle cx="1000" cy="540" r="5"/>
-    </g>
+    <rect width="1440" height="900" fill="url(#grid)"/>
   </svg>
+
+  <img class="rocket-bg" src="rocket-bg.png" alt="" aria-hidden="true">
 
   <div class="wrap">
 
