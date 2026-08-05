@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your site is live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B0E14;
+    --panel: #131826;
+    --panel-line: #1F2636;
+    --text: #E7EAF0;
+    --muted: #7C8497;
+    --amber: #F2B33D;
+    --green: #4FD1A5;
+    --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+    --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 72px 24px 48px;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin: 0 0 20px;
+  }
+
+  h1 {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: clamp(32px, 6vw, 46px);
+    line-height: 1.15;
+    margin: 0 0 14px;
+    letter-spacing: -0.02em;
+  }
+
+  .sub {
+    color: var(--muted);
+    font-size: 17px;
+    margin: 0 0 40px;
+    max-width: 48ch;
+  }
+
+  .milestones {
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 56px;
+  }
+
+  .milestone {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+    font-size: 15px;
+    opacity: 0;
+    animation: reveal 0.4s ease forwards;
+  }
+
+  .milestone:nth-child(1) { animation-delay: 0.1s; }
+  .milestone:nth-child(2) { animation-delay: 0.5s; }
+  .milestone:nth-child(3) { animation-delay: 0.9s; }
+
+  .milestone .check {
+    color: var(--green);
+    font-family: var(--mono);
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .milestone { animation: none; opacity: 1; }
+  }
+
+  section {
+    margin-bottom: 44px;
+  }
+
+  h2 {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 16px;
+    font-weight: 500;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+    border-radius: 10px;
+    padding: 24px;
+  }
+
+  .card p {
+    margin: 0 0 16px;
+    color: var(--text);
+    font-size: 15px;
+  }
+
+  .card p:last-child { margin-bottom: 0; }
+
+  .stub-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--amber);
+    color: #1A1300;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 10px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  .stub-note {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+
+  ul.hints {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul.hints li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 14px;
+    color: var(--text);
+    font-size: 15px;
+  }
+
+  ul.hints li:last-child { margin-bottom: 0; }
+
+  ul.hints li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--amber);
+    font-family: var(--mono);
+  }
+
+  footer {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 12px;
+    margin-top: 32px;
+    border-top: 1px solid var(--panel-line);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <p class="eyebrow">All set</p>
+    <h1>Your website is up.</h1>
+    <p class="sub">It's live right now, and it'll update on its own every time you or your assistant make a change — no extra steps needed.</p>
+
+    <div class="milestones" role="status" aria-label="Setup completed">
+      <div class="milestone"><span class="check">✓</span><span>Your website was created</span></div>
+      <div class="milestone"><span class="check">✓</span><span>It's set up to update itself automatically</span></div>
+      <div class="milestone"><span class="check">✓</span><span>It's live for anyone to visit</span></div>
+    </div>
+
+    <section>
+      <h2>For your assistant</h2>
+      <div class="card">
+        <p>To make changes to this site, your assistant needs a one-time connection key. Once it has one, any change it makes goes live on its own within about a minute — nothing else to click or approve.</p>
+        <a class="stub-btn" href="#" aria-disabled="true" tabindex="-1">Get connection key</a>
+        <p class="stub-note">// not set up yet</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>For you</h2>
+      <div class="card">
+        <ul class="hints">
+          <li>Just tell your assistant what you'd like your site to look like or say — it'll make the change for you.</li>
+          <li>Changes appear on the live site within about a minute, automatically.</li>
+          <li>You don't need any technical accounts or logins to use this — your assistant takes care of that part.</li>
+          <li>If something doesn't look right, just describe what's off — your assistant can see what it changed and fix it.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <span>Last updated: <span id="build-time">__BUILD_TIME__</span></span>
+      <span>Version: <span id="build-version">__VERSION__</span></span>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var el = document.getElementById('build-time');
+      var raw = el.textContent.trim();
+      var built = new Date(raw);
+      if (isNaN(built.getTime())) return;
+
+      function relative() {
+        var seconds = Math.floor((Date.now() - built.getTime()) / 1000);
+        if (seconds < 60) return 'just now';
+        var minutes = Math.floor(seconds / 60);
+        if (minutes < 60) return minutes + (minutes === 1 ? ' minute ago' : ' minutes ago');
+        var hours = Math.floor(minutes / 60);
+        if (hours < 24) return hours + (hours === 1 ? ' hour ago' : ' hours ago');
+        var days = Math.floor(hours / 24);
+        return days + (days === 1 ? ' day ago' : ' days ago');
+      }
+
+      function tick() { el.textContent = relative(); }
+      tick();
+      setInterval(tick, 30000);
+    })();
+  </script>
+</body>
+</html>
