@@ -50,14 +50,16 @@
 
   .rocket-bg {
     position: fixed;
-    top: -8%;
-    right: -6%;
-    width: 62%;
-    max-width: 780px;
+    top: -10%;
+    right: -10%;
+    width: 68%;
+    max-width: 860px;
     z-index: 0;
     pointer-events: none;
     opacity: 0.22;
     transform: rotate(-4deg);
+    mask-image: radial-gradient(ellipse 70% 70% at 65% 35%, #000 40%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 70% at 65% 35%, #000 40%, transparent 75%);
   }
 
   .wrap {
@@ -283,7 +285,7 @@
   @media (max-width: 860px) {
     .grid { grid-template-columns: 1fr; }
     .wrap { padding: 32px 20px; }
-    .rocket-bg { width: 90%; opacity: 0.14; top: -4%; right: -20%; }
+    .rocket-bg { width: 100%; opacity: 0.13; top: -6%; right: -25%; }
   }
 </style>
 </head>
