@@ -10,7 +10,7 @@
 <style>
   :root {
     --bg: #0A0D16;
-    --panel: rgba(19,24,38,0.55);
+    --panel: rgba(19,24,38,0.45);
     --panel-line: rgba(35,43,64,0.7);
     --text: #EDEFF4;
     --muted: #838CA3;
@@ -68,6 +68,12 @@
     mask-repeat: no-repeat;
     -webkit-mask-position: center;
     mask-position: center;
+    animation: sway 18s ease-in-out infinite;
+  }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-2deg) scale(1); }
+    50% { transform: rotate(2deg) scale(1.03); }
   }
 
   .wrap {
@@ -135,8 +141,6 @@
 
   .hero {
     background: var(--panel);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--panel-line);
     border-radius: 12px;
     padding: 26px 28px;
@@ -150,10 +154,17 @@
     line-height: 1.08;
     margin: 0 0 12px;
     letter-spacing: -0.02em;
-    background: linear-gradient(100deg, #FFFFFF 30%, var(--amber) 75%, var(--pink) 100%);
+    background: linear-gradient(100deg, #FFFFFF 20%, var(--amber) 55%, var(--pink) 80%, #FFFFFF 100%);
+    background-size: 220% auto;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    animation: shift 7s ease-in-out infinite;
+  }
+
+  @keyframes shift {
+    0%, 100% { background-position: 0% center; }
+    50% { background-position: 100% center; }
   }
 
   .hero .sub {
@@ -198,6 +209,8 @@
   @media (prefers-reduced-motion: reduce) {
     .milestone { animation: none; opacity: 1; }
     .dot { animation: none; }
+    .hero h1 { animation: none; }
+    .rocket-bg { animation: none; }
   }
 
   .side {
@@ -208,8 +221,6 @@
 
   .card {
     background: var(--panel);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--panel-line);
     border-radius: 12px;
     padding: 20px 22px;
