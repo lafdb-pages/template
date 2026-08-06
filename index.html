@@ -38,6 +38,27 @@
     min-height: 100vh;
   }
 
+  .schematic .star {
+    animation: twinkle 3.4s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  .schematic .star:nth-child(1) { animation-delay: 0s; }
+  .schematic .star:nth-child(2) { animation-delay: 0.6s; }
+  .schematic .star:nth-child(3) { animation-delay: 1.2s; }
+  .schematic .star:nth-child(4) { animation-delay: 1.8s; }
+  .schematic .star:nth-child(5) { animation-delay: 0.3s; }
+  .schematic .star:nth-child(6) { animation-delay: 2.1s; }
+  .schematic .star:nth-child(7) { animation-delay: 0.9s; }
+  .schematic .star:nth-child(8) { animation-delay: 1.5s; }
+  .schematic .star:nth-child(9) { animation-delay: 2.7s; }
+  .schematic .star:nth-child(10) { animation-delay: 1.1s; }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.8); }
+    50% { opacity: 0.9; transform: scale(1.3); }
+  }
+
   .schematic {
     position: fixed;
     inset: 0;
@@ -140,11 +161,30 @@
   }
 
   .hero {
+    position: relative;
+    overflow: hidden;
     background: var(--panel);
     border: 1px solid var(--panel-line);
     border-radius: 12px;
     padding: 26px 28px;
     box-shadow: 0 0 0 1px rgba(242,179,61,0.05), 0 10px 34px -14px rgba(242,179,61,0.18);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(115deg, transparent, rgba(242,179,61,0.14), rgba(255,110,140,0.14), transparent);
+    transform: skewX(-18deg);
+    transition: left 0.7s ease;
+    pointer-events: none;
+  }
+
+  .hero:hover::before {
+    left: 130%;
   }
 
   .hero h1 {
@@ -211,6 +251,7 @@
     .dot { animation: none; }
     .hero h1 { animation: none; }
     .rocket-bg { animation: none; }
+    .schematic .star { animation: none; opacity: 0.4; }
   }
 
   .side {
@@ -220,12 +261,31 @@
   }
 
   .card {
+    position: relative;
+    overflow: hidden;
     background: var(--panel);
     border: 1px solid var(--panel-line);
     border-radius: 12px;
     padding: 20px 22px;
     flex: 1;
     transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(115deg, transparent, rgba(242,179,61,0.14), rgba(255,110,140,0.14), transparent);
+    transform: skewX(-18deg);
+    transition: left 0.7s ease;
+    pointer-events: none;
+  }
+
+  .card:hover::before {
+    left: 130%;
   }
 
   .card:hover {
@@ -326,6 +386,19 @@
       </pattern>
     </defs>
     <rect width="1440" height="900" fill="url(#grid)"/>
+
+    <g fill="#F2B33D">
+      <circle class="star" cx="180" cy="120" r="2"/>
+      <circle class="star" cx="620" cy="80" r="1.6"/>
+      <circle class="star" cx="980" cy="60" r="2.2"/>
+      <circle class="star" cx="1300" cy="150" r="1.8"/>
+      <circle class="star" cx="90" cy="420" r="1.6"/>
+      <circle class="star" cx="740" cy="500" r="2"/>
+      <circle class="star" cx="1180" cy="640" r="1.6"/>
+      <circle class="star" cx="380" cy="700" r="2.2"/>
+      <circle class="star" cx="1400" cy="480" r="1.8"/>
+      <circle class="star" cx="60" cy="780" r="1.6"/>
+    </g>
   </svg>
 
   <div class="rocket-bg" aria-hidden="true"></div>
