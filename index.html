@@ -10,8 +10,8 @@
 <style>
   :root {
     --bg: #0A0D16;
-    --panel: #131826;
-    --panel-line: #232B40;
+    --panel: rgba(19,24,38,0.55);
+    --panel-line: rgba(35,43,64,0.7);
     --text: #EDEFF4;
     --muted: #838CA3;
     --amber: #F2B33D;
@@ -133,6 +133,16 @@
     align-items: stretch;
   }
 
+  .hero {
+    background: var(--panel);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--panel-line);
+    border-radius: 12px;
+    padding: 26px 28px;
+    box-shadow: 0 0 0 1px rgba(242,179,61,0.05), 0 10px 34px -14px rgba(242,179,61,0.18);
+  }
+
   .hero h1 {
     font-family: var(--sans);
     font-weight: 800;
@@ -154,11 +164,9 @@
   }
 
   .milestones {
-    background: var(--panel);
-    border: 1px solid var(--panel-line);
-    border-radius: 12px;
-    padding: 16px 20px;
-    box-shadow: 0 0 0 1px rgba(242,179,61,0.05), 0 8px 30px -12px rgba(242,179,61,0.15);
+    border-top: 1px solid var(--panel-line);
+    padding-top: 16px;
+    margin-top: 4px;
   }
 
   .milestone {
@@ -200,6 +208,8 @@
 
   .card {
     background: var(--panel);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--panel-line);
     border-radius: 12px;
     padding: 20px 22px;
